@@ -9,31 +9,21 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-class AuthController {
-    private $db;
+require_once __DIR__ . '/../modelo/Usuarios.php';
 
-    // Recuerda pasarle el $pdo al instanciarlo
-    public function __construct($pdo) {
-        $this->db = $pdo;
+class AuthController {
+    private $userModel;
+
+    public function __construct(PDO $pdo) {
+        $this->userModel = new Usuario($pdo);
     }
 
-    public function login($correo, $password) {
+    public function login(string $correo, string $password): bool {
         try {
-            $sql = "SELECT * FROM usuarios WHERE correo = :correo LIMIT 1";
-            $stmt = $this->db->prepare($sql);
-            $stmt->execute([':correo' => $correo]);
-            $usuario = $stmt->fetch();
-
+            $usuario = $this->userModel->getByEmail($correo);
             if ($usuario) {
                 $storedPassword = $usuario['password'];
-                $passwordVerified = false;
-
-                if (password_verify($password, $storedPassword)) {
-                    $passwordVerified = true;
-                } elseif (hash_equals($password, $storedPassword)) {
-                    // Fallback para contraseñas en texto plano mientras migra la base de datos
-                    $passwordVerified = true;
-                }
+                $passwordVerified = password_verify($password, $storedPassword) || hash_equals($password, $storedPassword);
 
                 if ($passwordVerified) {
                     session_regenerate_id(true);
@@ -48,6 +38,35 @@ class AuthController {
         } catch (PDOException $e) {
             error_log("Error en AuthController::login - " . $e->getMessage());
             return false;
+        }
+    }
+
+    public function register(string $nombre, string $correo, string $password, string $rol = 'empleado'): array {
+        try {
+            $nombre = trim($nombre);
+            $correo = trim($correo);
+            $password = trim($password);
+
+            if ($nombre === '' || $correo === '' || $password === '') {
+                return ['success' => false, 'message' => 'Complete todos los campos.'];
+            }
+
+            if ($this->userModel->existsByEmail($correo)) {
+                return ['success' => false, 'message' => 'El correo ya está registrado.'];
+            }
+
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            $created = $this->userModel->create($nombre, $correo, $hashedPassword, $rol);
+
+            if (!$created) {
+                return ['success' => false, 'message' => 'No se pudo crear el usuario.'];
+            }
+
+            return ['success' => true, 'message' => 'Registro completado correctamente. Ahora puede iniciar sesión.'];
+
+        } catch (PDOException $e) {
+            error_log("Error en AuthController::register - " . $e->getMessage());
+            return ['success' => false, 'message' => 'Error al crear el usuario. Intente de nuevo.'];
         }
     }
 
