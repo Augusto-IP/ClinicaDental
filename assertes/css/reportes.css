@@ -1,0 +1,9 @@
+.cards-resumen article {
+    min-height: 140px;
+}
+.cards-resumen article span {
+    color: #475569;
+}
+.table-responsive th {
+    background: #eef7f5;
+}

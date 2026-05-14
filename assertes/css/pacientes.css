@@ -1,0 +1,19 @@
+.panel-header .btn.secundario {
+    background: #d3f2e8;
+    color: #134b41;
+}
+.table-responsive table th,
+.table-responsive table td {
+    padding: 14px 12px;
+}
+.table-responsive th {
+    background: #eef7f5;
+}
+.badge.ok {
+    background: #e6f5ed;
+    color: #166c37;
+}
+.badge.danger {
+    background: #ffe5e6;
+    color: #9b1f2a;
+}

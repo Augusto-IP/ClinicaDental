@@ -1,0 +1,24 @@
+:root {
+    --home-bg: linear-gradient(135deg, #f7fbfb, #d8f2ea);
+}
+body {
+    background: var(--home-bg);
+}
+.contenedor {
+    margin-top: 22px;
+}
+.cards-resumen article {
+    min-height: 160px;
+}
+.cards-resumen article span {
+    display: block;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+.cards-resumen article strong {
+    font-size: 42px;
+}
+.btn.secundario {
+    background: #b8e0d5;
+    color: #173d35;
+}

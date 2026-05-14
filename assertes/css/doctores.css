@@ -1,0 +1,11 @@
+.panel-header .btn.secundario {
+    background: #d7eef6;
+    color: #205663;
+}
+.lineaInfe ul li a.activo {
+    background: rgba(56,129,115,.12);
+}
+.table-responsive table th,
+.table-responsive table td {
+    padding: 14px 12px;
+}

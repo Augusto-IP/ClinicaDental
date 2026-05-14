@@ -1,0 +1,12 @@
+.stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stat-card {
+    min-height: 160px;
+}
+.progress-bar {
+    margin-top: 10px;
+}
+.progress-fill {
+    background: #157347;
+}

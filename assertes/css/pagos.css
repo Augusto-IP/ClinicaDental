@@ -1,0 +1,17 @@
+.cards-resumen article {
+    min-height: 140px;
+}
+.cards-resumen article span {
+    color: #4b5563;
+}
+.badge.warn {
+    background: #fff7e6;
+    color: #92400e;
+}
+.badge.ok {
+    background: #ddf3e9;
+    color: #166534;
+}
+.table-responsive th {
+    background: #f2faf6;
+}
