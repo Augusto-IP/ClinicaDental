@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/database.php';
 $mensaje = '';
 
 if(isset($_SESSION['id_usuario'])){
-    header('Location: dashboard.php');
+    header('Location: home.php');
     exit;
 }
 
@@ -19,7 +19,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $auth = new AuthController($pdo);
 
         if ($auth->login($correo, $clave)) {
-            header('Location: dashboard.php');
+            header('Location: home.php');
             exit;
         }
 
