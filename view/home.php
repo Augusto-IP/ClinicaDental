@@ -1,21 +1,32 @@
+<?php
+session_start();
+if (!isset($_SESSION['id_usuario'])) {
+    header('Location: login.php');
+    exit;
+}
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../controller/PatientController.php';
+require_once __DIR__ . '/../controller/DoctorController.php';
+require_once __DIR__ . '/../controller/ServiceController.php';
+
+$patientCtrl = new PatientController($pdo);
+$doctorCtrl = new DoctorController($pdo);
+$serviceCtrl = new ServiceController($pdo);
+
+$pacientes = $patientCtrl->getActiveCount();
+$doctores = $doctorCtrl->getActiveCount();
+$servicios = $serviceCtrl->getActiveCount();
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Clínica Dental</title>
-    <!-- Vinculación del CSS externo -->
     <link rel="stylesheet" href="../assertes/css/style_dash.css">
+    <link rel="stylesheet" href="../assertes/css/home.css">
 </head>
 <body>
-<?php
-session_start();
-if(!isset($_SESSION['id_usuario'])){
-    header('Location: login.php');
-    exit;
-}
-?>
-
 <div class="topbar">
     <div class="lineaSupe">
         <div class="logo">🦷 DentalCare - Dashboard</div>
@@ -32,26 +43,39 @@ if(!isset($_SESSION['id_usuario'])){
         <p>Gestiona tu clínica dental desde aquí.</p>
     </div>
 
+    <div class="lineaInfe">
+        <ul>
+            <li><a href="home.php" class="activo">Inicio</a></li>
+            <li><a href="pacientes.php">Pacientes</a></li>
+            <li><a href="doctores.php">Doctores</a></li>
+            <li><a href="servicios.php">Servicios</a></li>
+            <li><a href="citas.php">Citas</a></li>
+            <li><a href="pagos.php">Pagos</a></li>
+            <li><a href="reportes.php">Reportes</a></li>
+            <li><a href="estadisticas.php">Estadísticas</a></li>
+        </ul>
+    </div>
+
     <div class="cards-resumen">
         <article>
-            <span>Pacientes</span>
-            <strong>Gestión de pacientes y citas.</strong>
-            <a href="#" class="btn">Ver Pacientes</a>
+            <span>Pacientes activos</span>
+            <strong><?php echo $pacientes; ?></strong>
+            <a href="pacientes.php" class="btn">Ver Pacientes</a>
+        </article>
+        <article>
+            <span>Doctores activos</span>
+            <strong><?php echo $doctores; ?></strong>
+            <a href="doctores.php" class="btn">Ver Doctores</a>
+        </article>
+        <article>
+            <span>Servicios disponibles</span>
+            <strong><?php echo $servicios; ?></strong>
+            <a href="servicios.php" class="btn">Ver Servicios</a>
         </article>
         <article>
             <span>Reportes</span>
-            <strong>Genera reportes de la clínica.</strong>
-            <a href="#" class="btn">Ver Reportes</a>
-        </article>
-        <article>
-            <span>Configuración</span>
-            <strong>Ajustes del sistema.</strong>
-            <a href="#" class="btn">Configurar</a>
-        </article>
-        <article>
-            <span>Estadísticas</span>
-            <strong>Ver métricas generales.</strong>
-            <a href="#" class="btn">Ver Estadísticas</a>
+            <strong>Panel completo</strong>
+            <a href="reportes.php" class="btn">Ver Reportes</a>
         </article>
     </div>
 </div>

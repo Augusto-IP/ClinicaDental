@@ -9,7 +9,7 @@ if(isset($_SESSION['id_usuario'])){
     exit;
 }
 
-if($_SERVER['REQUEST_METHOD'] === 'POST'){
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $correo = trim($_POST['txtUser'] ?? '');
     $clave = trim($_POST['txtPass'] ?? '');
 
@@ -26,6 +26,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $mensaje = 'Correo o clave incorrectos.';
     }
 }
+
+if (isset($_GET['registered']) && $_GET['registered'] === '1') {
+    $mensaje = 'Registro exitoso. Inicie sesión con su nueva cuenta.';
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -34,9 +38,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="bc tech">
     <meta name="robots" content="noindex,nofollow">
-    <meta name="description" content="Login del sistema veterinario">
+    <meta name="description" content="Login del sistema de la clínica dental">
     <link rel="stylesheet" href="../assertes/css/Login.css">
-    <title>Login Veterinaria</title>
+    <title>Login Clínica Dental</title>
 </head>
 <body>
     <main>
@@ -48,7 +52,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                     <div class="alerta-login"><?= htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8') ?></div>
                 <?php endif; ?>
                 <label for="txtUser">Correo</label>
-                <input type="email" name="txtUser" id="txtUser" placeholder="admin@veterinaria.com" value="<?= htmlspecialchars($_POST['txtUser'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                <input type="email" name="txtUser" id="txtUser" placeholder="admin@clinicadental.com" value="<?= htmlspecialchars($_POST['txtUser'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 <label for="txtPass">Clave</label>
                 <input type="password" name="txtPass" id="txtPass" placeholder="Ingrese su clave">
                 <div class="links">
@@ -56,7 +60,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                         <input type="checkbox" name="chk" id="chk">
                         <label for="chk">Mostrar contraseña</label>
                     </div>
-                    <a href="home.php">Volver al inicio</a>
+                    <div>
+                        <a href="register.php">Crear cuenta</a>
+                        <br>
+                        <a href="home.php">Volver al inicio</a>
+                    </div>
                 </div>
                 <div class="buttons">
                     <button type="submit" id="btnPrimary">Ingresar</button>
