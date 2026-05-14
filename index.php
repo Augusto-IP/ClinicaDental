@@ -1,4 +1,4 @@
 <?php
-header('Location: views/home.php');
+header('Location: view/home.php');
 exit;
 ?>
